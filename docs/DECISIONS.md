@@ -18,3 +18,4 @@
 - **Stage 4 (`src/splits`):** Implemented deterministic `random`, `family_disjoint`, and `chronological` split strategies with JSON persistence (`save_splits_json` / `load_splits_json`).
 - **Stage 5 (Baselines):** Implemented `TabularBaseline` (`logistic_regression`, `random_forest` with train-only TF-IDF), `CNN1DClassifier`, and `train_torch_classifier` with train-only class weighting.
 - **Stages 6–8 (Research Core Complete):** Implemented `SequenceClassifier` (LSTM/GRU), early-warning evaluation metrics (`compute_pr_auc`, `compute_early_warning_latency`, `evaluate_per_family`, `evaluate_benign_false_positives`), `ResponsePolicy` (simulated log/alert/suspend), and `replay_trace` streaming engine.
+- **Stage 9 (Product Layer):** Implemented `HashAllowlist`, `CanaryMonitor`, `SupervisorHandler` (timeout-to-block default, plain-language evidence, decision logging), and `LiveAgent`.
