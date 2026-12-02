@@ -1,0 +1,58 @@
+# Stage 2: Data ingestion and pre-encryption boundary (te) configuration
+seed: 42
+
+paths:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  metadata_file: "data/interim/sample_metadata.parquet"
+  events_file: "data/interim/events.parquet"
+  quality_report_md: "results/tables/data_quality_report.md"
+  quality_report_json: "results/metrics/data_quality_report.json"
+
+ingestion:
+  supported_formats:
+    - "cuckoo_json"
+    - "cape_json"
+    - "csv_sequence"
+  event_schema:
+    - "sample_id"
+    - "family"
+    - "label"
+    - "timestamp"
+    - "pid"
+    - "api_name"
+    - "return_value"
+    - "file_category"
+    - "source_dataset"
+
+te_detection:
+  # Primary rule: first destructive file operation on a user document after crypto API activity
+  enable_primary_rule: true
+  # Fallback proxy rule when Rule 1 cannot fire (e.g., sequence-only datasets)
+  enable_fallback_rule: true
+  fallback_consecutive_writes: 5
+  exclude_samples_without_te: true
+  crypto_apis:
+    - "CryptEncrypt"
+    - "CryptGenKey"
+    - "CryptAcquireContextW"
+    - "CryptAcquireContextA"
+    - "BCryptEncrypt"
+    - "BCryptGenerateSymmetricKey"
+  destructive_file_apis:
+    - "WriteFile"
+    - "NtWriteFile"
+    - "MoveFileW"
+    - "MoveFileExW"
+    - "SetFileInformationByHandle"
+    - "DeleteFileW"
+    - "NtDeleteFile"
+  file_write_apis:
+    - "WriteFile"
+    - "NtWriteFile"
+  user_doc_categories:
+    - "user_document"
+    - "document"
+    - "desktop"
+    - "pictures"

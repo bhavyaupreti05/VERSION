@@ -1,0 +1,23 @@
+# Stage 3: Preprocessing and sliding-window sequence construction
+seed: 42
+
+paths:
+  events_input: "data/interim/events.parquet"
+  metadata_input: "data/interim/sample_metadata.parquet"
+  windows_output_dir: "data/processed/windows"
+
+preprocessing:
+  lowercase_api_names: true
+  min_sequence_length: 10
+  # Vocabulary is fitted strictly on TRAIN split only (Rule 1: No Leakage)
+  unk_token: "<UNK>"
+  pad_token: "<PAD>"
+  min_token_freq: 1
+
+windowing:
+  window_sizes: [25, 50, 100, 200]
+  stride: 10
+  # Rule 2: strictly pre-te for ransomware (event_index < te_index)
+  enforce_strict_pre_te: true
+  # Rule 3: match benign and ransomware window length distributions
+  match_length_distribution: true

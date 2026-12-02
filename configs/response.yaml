@@ -1,0 +1,17 @@
+# Stage 8: Streaming replay and simulated response policy configuration
+seed: 42
+
+paths:
+  metrics_dir: "results/metrics"
+  tables_dir: "results/tables"
+
+simulation:
+  # Containment is strictly SIMULATED in research code (log/flag only, Rule 7)
+  mode: "simulated"
+
+policy:
+  thresholds:
+    low_max: 0.40       # < 0.40: log only
+    medium_max: 0.75    # 0.40 - 0.75: alert and ask user; >= 0.75: high
+  consecutive_high_k: 3 # Suspend (simulated) after k consecutive high-score windows
+  default_timeout_action: "block"

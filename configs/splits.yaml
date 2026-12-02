@@ -1,0 +1,17 @@
+# Stage 4: Deterministic train / val / test split configuration
+seed: 42
+
+paths:
+  splits_dir: "data/splits"
+
+splits:
+  ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  strategies:
+    - "random"
+    - "family_disjoint"
+    - "chronological"
+  active_strategy: "family_disjoint"
+  save_json: true

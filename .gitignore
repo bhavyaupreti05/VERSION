@@ -1,0 +1,27 @@
+# Rule 10: data/ and models/ are gitignored
+data/
+models/
+
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Testing, linting, type checking
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Notebooks & OS artifacts
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
