@@ -2,7 +2,7 @@
 
 A behaviour-based crypto-ransomware early-warning research core for Windows PCs. It monitors per-process API and system activity and targets the behavioral window **strictly before** the first destructive file operation (`te`).
 
-> **Status:** Stage 2 (`src/ingest`) complete. No experiments or model metrics exist in `results/` yet.
+> **Status:** Stages 1–8 (Research Core) complete and unit-tested on synthetic traces. No real-dataset experiments or metrics exist in `results/` yet.
 
 ## Pipeline Architecture
 
